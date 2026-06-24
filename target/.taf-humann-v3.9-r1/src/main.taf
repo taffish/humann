@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/humann:3.9-r1$@[docker/podman: --platform linux/amd64]>
+humann ::*ARGV*::

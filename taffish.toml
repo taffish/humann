@@ -1,0 +1,49 @@
+[package]
+name = "humann"
+kind = "tool"
+version = "3.9"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[meta]
+domain = "bio"
+categories = ["metagenomics", "metatranscriptomics", "functional-profiling", "microbiome", "pathway-analysis"]
+keywords = ["HUMAnN", "bioBakery", "metagenomic-functional-profiling", "metatranscriptomic-profiling", "ChocoPhlAn", "UniRef", "MetaCyc", "DIAMOND", "Bowtie2"]
+description = "Microbial community functional profiling from metagenomic or metatranscriptomic reads."
+
+[repository]
+url = "https://github.com/taffish/humann"
+
+[command]
+name = "taf-humann"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/humann:3.9-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64"
+
+[upstream]
+name = "HUMAnN"
+type = "github"
+repo = "biobakery/humann"
+homepage = "https://huttenhower.sph.harvard.edu/humann"
+manual = "https://github.com/biobakery/humann"
+release_url = "https://github.com/biobakery/humann/tree/v3.9"
+downloads = "bioconda::humann=3.9; pypi::humann==3.9; https://github.com/biobakery/humann/archive/refs/tags/v3.9.tar.gz"
+version = "v3.9"
+license = "MIT"
+citation = "Beghini et al. 2021, eLife, Integrating taxonomic, functional, and strain-level profiling of diverse microbial communities with bioBakery 3"
+doi = "10.7554/eLife.65088"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 240
+exist = ["humann", "humann3", "humann_config", "humann_databases", "humann3_databases", "humann_join_tables", "humann_reduce_table", "humann_renorm_table", "humann_split_table", "humann_split_stratified_table", "humann_regroup_table", "humann_rename_table", "humann_unpack_pathways", "humann_barplot", "humann_benchmark", "humann_build_custom_database", "humann_expand_cluster", "humann_genefamilies_genus_level", "humann_infer_taxonomy", "humann_test", "metaphlan", "bowtie2", "bowtie2-build", "diamond", "samtools", "glpsol", "python", "python3", "sh", "grep", "gzip", "bzip2"]
+test = ["python -c 'import humann, metaphlan, biom, matplotlib; print(\"humann-import-ok\")' | grep -Fx 'humann-import-ok' >/dev/null", "humann --version 2>&1 | grep -F '3.9' >/dev/null && humann3 --version 2>&1 | grep -F '3.9' >/dev/null && humann --help 2>&1 | grep -F -- '--input' >/dev/null && humann_databases --help 2>&1 | grep -F -- '--download' >/dev/null && humann3_databases --help 2>&1 | grep -F -- '--download' >/dev/null && humann_config --print 2>&1 | grep -F 'database' >/dev/null", "humann_join_tables --help 2>&1 | grep -F -- '--input' >/dev/null && humann_reduce_table --help 2>&1 | grep -F -- '--function' >/dev/null && humann_renorm_table --help 2>&1 | grep -F -- '--units' >/dev/null && humann_split_stratified_table --help 2>&1 | grep -F -- '--output' >/dev/null && humann_barplot --help 2>&1 | grep -F -- '--input' >/dev/null && humann_build_custom_database --help 2>&1 | grep -F -- '--input' >/dev/null && humann_genefamilies_genus_level --help 2>&1 | grep -F -- '--input' >/dev/null", "/opt/humann/share/testdata/humann-smoke.sh"]
